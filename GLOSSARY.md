@@ -2,11 +2,13 @@
 
 | Termo | Definição observada | Estado | Fontes |
 |---|---|---|---|
+| Em andamento / Concluído | Preenchimento progressivo versus conclusão explícita pelo usuário em recebimento/embarque. Crédito/baixa de saldo somente ao Concluir; salvar progresso não movimenta saldo definitivo. Não representa término da secagem. | Diretriz provisória Validada pelo responsável; revisar com engenharia | SRC-046, SRC-047 |
 | Balanceiro | Pessoa que registra dados e pesagens de entrada/saída. | Pendente de validação | SRC-004 |
 | Classificador | Pessoa que coleta e analisa amostras e informa parâmetros de qualidade. | Pendente de validação | SRC-004 |
 | Moega | Ponto/equipamento de descarga para o qual a carga é direcionada. | Pendente de validação | SRC-002, SRC-004 |
 | Romaneio | Número/documento associado à pesagem e ao movimento da carga. | Pendente de validação | SRC-001, SRC-003, SRC-004 |
 | Tara | Peso do veículo vazio. | Pendente de validação | SRC-001, SRC-003, SRC-004 |
+| Peso líquido embarcado | Diferença entre peso do veículo carregado (bruto) e vazio (tara), na sequência de saída. Não presumir aplicação dos descontos do recebimento. | Diretriz de duas pesagens Validada; ajustes de saída Pendentes | SRC-004, seções 4.2/4.4; SRC-045 |
 | Talhão | Subdivisão da área de cultivo do produtor, origem da produção recebida. | Validado conceitualmente pelo responsável; cardinalidades pendentes | SRC-001, SRC-015 |
 | Silo pulmão | Armazenamento temporário de produto úmido antes das etapas seguintes. | Pendente de validação | SRC-004 |
 | Reder | Termo usado no procedimento de silo para descarga do silo; significado técnico a confirmar. | Pendente | SRC-002 |
@@ -25,6 +27,9 @@
 | Cliente ativo/inativo | Situação alterável pelo estúdio/instituição dentro de seu alcance. Inativo bloqueia usuários do cliente e preserva configurações; reativação mantém permissões, unidades e bloqueios individuais. Suporte com contas próprias permanece permitido. | Validado; ações de suporte e detalhes de sessão pendentes | SRC-028 a SRC-031 |
 | Usuário ativo/inativo | Situação individual alterada por instituição/estúdio para contas do cliente. Acesso exige cliente e usuário ativos, permissões funcionais e unidades autorizadas. | Validado; detalhes de contas superiores e efeito comercial pendentes | SRC-032 a SRC-034 |
 | Plano contratado | Contratação que define os limites de usuários e unidades de armazenamento do cliente. Não há valores, quantidades ou regras de contagem aprovados. | Validado quanto às duas dimensões; detalhes Pendentes | SRC-034 |
+| Limites administrativos da V1 | Quantidades de usuários e unidades de armazenamento para controlar cadastros do cliente; menção anterior a instituições corrigida pelo responsável. | Dimensões confirmadas; recorte global da V1 em discussão | SRC-040, SRC-041 |
+| Pesagem manual | Peso informado pelo usuário, com origem manual registrada e entrada habilitada por padrão, sem permissão específica na V1. Exige internet e permissões gerais; distinto de peso final opcional. | Validado; demais controles Pendentes | SRC-041, SRC-042 |
+| Operação online | V1 web funciona somente com internet; offline fica para futuro. Falha da balança com internet permite peso manual. | Validado; perda de conexão e dispositivos a detalhar | SRC-042 |
 | Permissões funcionais do usuário | Conjunto único de funcionalidades/ações permitidas ao usuário, aplicado igualmente em todas as suas unidades autorizadas. Distinto da lista de unidades às quais pode acessar. | Validado; matriz de ações e limites de administração pendentes | SRC-034, SRC-035 |
 | Licença do aplicativo | Cobrança de contratação cujo pagamento deve ser registrado e ativar o cliente automaticamente, seguido de boas-vindas. Condições de exceção/parcelamento não definidas. | Validado como fluxo desejado; detalhes Pendentes | SRC-007, SRC-036 |
 | Mensalidade do aplicativo | Cobrança pós-paga enquanto cliente ativo; primeiro vencimento no dia fixo cadastrado, no mês seguinte ao pagamento da licença. Distinta da cobrança de armazenagem do produtor. | Validado como diretriz; competência/proporcionalidade, meios e exceções Pendentes | SRC-036, SRC-037, SRC-039 |
@@ -36,7 +41,7 @@
 | Peso dos grãos antes dos ajustes | Diferença entre pesagem do veículo carregado e tara; distinto da projeção final após cálculos de classificação. | Validado conceitualmente | SRC-015 |
 | Metro linear de lenha | Unidade citada pelo responsável para consumo de lenha; forma de medição precisa ser esclarecida em Q-015. | Pendente | SRC-015 |
 | Unidade do combustível | Unidade configurável para medir e controlar cada combustível; unidades concretas e conversões serão detalhadas posteriormente. | Validado quanto à configuração | SRC-016 |
-| Cadastro de embarque | Registro de saída de grãos para comprador; autorização do produtor é diretriz do processo, com forma de registro ainda pendente. | Validado quanto à existência | SRC-015, SRC-017 |
+| Cadastro de embarque | Registro de saída de grãos para comprador com controle de estoque na V1; confirmação no aplicativo adiada para versão futura, sem eliminar o alinhamento externo com o produtor. | Validado quanto ao recorte; regras de baixa Pendentes | SRC-015, SRC-017, SRC-043 |
 | Saldo do produtor no recebimento | Quantidade definida pelo peso calculado após os descontos no recebimento; fórmulas ainda a validar. | Validado quanto ao momento/base de definição | SRC-019 |
 | Campo de peso final | Campo separado proposto, habilitável por cliente: preenchido substitui o peso calculado na definição do saldo; sem preenchimento mantém o calculado pela amostra. | Proposto — comportamento esclarecido; validação com engenharia pendente | SRC-019, SRC-020 |
 | Produto agrícola / tipo de grão | Nome proposto para identificar soja, milho, trigo etc. | Proposto — nomenclatura pendente em Q-021 | SRC-021 |

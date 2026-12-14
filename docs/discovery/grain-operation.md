@@ -10,14 +10,44 @@ O cliente da instituição é o proprietário da estrutura de armazenamento e pr
 
 ## Processo relatado e comportamento desejado
 
-1. O veículo chega carregado e é pesado. Deseja-se integração do aplicativo com a balança para ler o peso, reduzir erros de preenchimento e melhorar o controle. Marca, modelo, protocolo, estabilidade da leitura e contingência ainda não foram definidos.
+1. O veículo chega carregado e é pesado. Integração com a balança é necessária na V1 para ler o peso (SRC-041); inicialmente os pesos podem ser cadastrados manualmente. Entrada manual também deve permanecer disponível quando houver falha de conexão com a balança. Marca, modelo, protocolo, estabilidade e regras de contingência ainda serão detalhados.
 2. Uma amostra é coletada para classificação de quebrados, umidade, avariados e impurezas. Os resultados são registrados no recebimento.
 3. Após a descarga, o veículo retorna vazio para pesagem da tara. A diferença entre as pesagens fornece o peso dos grãos antes dos ajustes de classificação.
 4. Cálculos ainda a validar determinam a projeção do peso final recebido. Não se deve igualar automaticamente esse saldo calculado a uma medição física após a secagem.
 5. O produto segue para secagem e depois para silo. Condições que dispensam secagem e eventuais rotas alternativas ainda precisam ser detalhadas.
-6. O produto permanece armazenado até o embarque ao comprador, mediante autorização do produtor detentor do grão. Forma, registro e responsável pela autorização permanecem pendentes.
+6. O produto permanece armazenado até o embarque ao comprador, mediante alinhamento com o produtor detentor do grão. Na V1, haverá cadastro de embarque e controle de estoque, sem fluxo de confirmação no aplicativo (SRC-043). O modelo futuro de confirmação será definido com a engenharia.
 
 ## Saldo do produtor e peso final — SRC-019
+
+### Pesagem manual e integração na V1 — SRC-041
+
+**Validado pelo responsável em 14/12/2026:** integração com a balança integra a V1; será trabalhada nas visitas de campo previstas para janeiro. Agora, levantar modelos e informações para estudo com a engenharia (Q-005). Janeiro de 2027 é a interpretação pelo contexto, sem datas de visita confirmadas ou agendamento realizado.
+
+O cadastro manual de peso permite avançar inicialmente e deve continuar como contingência para falha de conexão. Isso se refere ao peso da pesagem (como bruto e tara), não ao campo opcional de peso final após descontos (Q-019). O cálculo de saldo continua a depender das regras de classificação, independentemente da origem da pesagem.
+
+**Validado em SRC-042:** registrar a origem de cada pesagem (manual ou capturada da balança). Entrada manual habilitada por padrão na V1, sem permissão específica; eventual restrição fica para o futuro. Permissões gerais da funcionalidade e unidades autorizadas continuam aplicáveis.
+
+**Sugestões ainda Propostas:** autor, data/hora e motivo de contingência; histórico de correções e não substituir silenciosamente peso confirmado ao reconectar. A aprovação de SRC-042 cobre a origem e disponibilidade manual, não todos esses controles.
+
+**Pendente em Q-044:** validações, justificativa, correção de pesos confirmados e reconciliação após reconectar. Origem registrada e ausência de permissão específica na V1 já estão resolvidas.
+
+### Aplicação web somente online — SRC-042
+
+**Validado pelo responsável:** V1 será aplicação web, funcionando apenas com internet. Modo offline fica para futuro; não há gravação offline ou fila de sincronização aprovada. Isso não define stack/framework.
+
+Falha da conexão com a balança com internet disponível permite entrada manual; falta de internet impede operar o app, inclusive cadastrar peso manual. **Proposta do agente:** informar perda de conexão e distinguir gravação confirmada de envio sem resposta, sem presumir sucesso ou repetir operações sem controle de duplicidade. Mensagens e tratamento de formulários não salvos ainda a detalhar.
+
+### Informações a obter da engenharia antes das visitas — Q-005
+
+- Identificação da unidade piloto, balanças e indicadores de pesagem: fabricante, modelo e versão disponível. Não presumir que plataforma e indicador sejam o mesmo equipamento.
+- Manuais e documentação da saída de dados; contatos do fornecedor/técnico responsável, se necessário.
+- Interfaces e conectores efetivamente disponíveis, equipamento onde o app será usado e distância/conexão até o indicador.
+- Protocolo/parâmetros da comunicação e exemplo de mensagem de peso, se fornecido pelo fabricante/técnico.
+- Unidade, resolução, faixa/capacidade e sinalização de leitura estável ou erro; forma atual de capturar bruto e tara.
+- Software em uso e possibilidade de coexistência, impressão/numeração do romaneio e restrições para conectar/testar.
+- Disponibilidade de equipamento para estudo, responsáveis e datas das visitas. Não executar alteração/teste de hardware antes de autorização específica no local.
+
+A lista é proposta de levantamento técnico, não seleção de protocolo ou modelo e não promessa de compatibilidade com todas as balanças.
 
 **Validado pelo responsável:** o peso calculado no recebimento após os descontos já define o saldo do produtor. A secagem posterior não foi declarada como condição para estabelecer esse saldo. Fórmulas, arredondamento e eventuais correções continuam pendentes em Q-003.
 
@@ -43,11 +73,59 @@ Relatórios e dashboards para estoque geral e por produtor, gastos de combustív
 
 ## Cadastro e autorização de embarques — SRC-017
 
+### Estados de recebimento e embarque — SRC-046, em discussão
+
+**Proposto pelo responsável para validar com engenharia:** criar recebimentos e embarques como **Em andamento**, passando a **Concluído** após completar as informações. Para embarques, permitir cancelamento somente antes de Concluído, por usuário com permissão; permanece a proibição de exclusão. Não estender automaticamente cancelamento a recebimentos nem presumir reabertura/edição de concluídos.
+
+**Escolha confirmada pelo responsável — SRC-047:** adotar provisoriamente ação explícita **Concluir**, em vez de conclusão automática ao preencher campos. Creditar saldo no recebimento e baixar saldo no embarque somente nesse momento; salvar progresso em Em andamento não movimenta saldo definitivo. Diretriz Validada pelo responsável para posterior validação com engenharia, não aprovação global de design. Campos obrigatórios por etapa e condições de conclusão ainda a especificar.
+
+**Detalhamento candidato do agente:** salvar dados iniciais e primeira pesagem em Em andamento; retomar o mesmo registro, complementar informações e segunda pesagem; exibir resumo/cálculos e pendências; Concluir valida informações e, no embarque, saldo atual, concluindo e movimentando saldo uma única vez. SRC-047 confirma ação explícita e momento do crédito/baixa, não todos os detalhes de telas, campos ou validações. Eventual reserva continua pendente. Concluído refere-se ao recebimento/embarque, não ao término da secagem ou de todo o ciclo do grão.
+
+- Recebimento: identificação/origem e peso carregado → amostra/classificação e descarga → tara → revisão dos cálculos → conclusão.
+- Embarque: identificação/destino e tara → carregamento e eventual classificação a validar → peso carregado → revisão do líquido/saldo → conclusão.
+- **Proposta do agente:** representar cancelamento de embarque por estado Cancelado, preservando o registro; transição Em andamento → Cancelado, sem transição Concluído → Cancelado. Estado Cancelado, motivo obrigatório e histórico detalhado não foram aprovados nesta rodada.
+
+**Pendências mantidas por solicitação do responsável:** insuficiência após carregamento (Q-033), quantidade de cada produtor (Q-018) e classificação na saída (Q-046) com engenharia. Restrição por status não resolve cancelamento de veículo já carregado mas ainda Em andamento: confirmar tratamento físico. Também definir correção de erro descoberto após Concluído, sem presumir exclusão, cancelamento ou reabertura (Q-026).
+
+### Fluxo revisado — SRC-045
+
+**Validado como diretriz pelo responsável:** embarque com pesagem antes e depois do carregamento, invertendo a sequência física do recebimento. “Múltiplos clientes” em SRC-044 significa **múltiplos produtores**; não confirma por si só adoção do recurso multiprodutor.
+
+| Etapa | Fluxo e estado |
+|---|---|
+| Abertura | Identificar operação, veículo, produto, comprador e produtor(es), conforme campos ainda a especificar. SRC-004 seção 4.1 descreve comprador/transportadora; não é aprovação de todos os campos. |
+| Primeira pesagem | Veículo vazio: registrar tara. Fonte SRC-004 seção 4.2 e diretriz SRC-045. |
+| Carregamento | Veículo recebe o produto. Fonte SRC-004 seção 4.3. |
+| Classificação na saída | Fonte SRC-004 seção 4.3 prevê conferência de qualidade contratada. Registro e efeitos no app ainda precisam de validação; não copiar descontos do recebimento. |
+| Segunda pesagem | Veículo carregado: registrar bruto. Peso líquido embarcado = bruto − tara, conforme SRC-004 seção 4.4. |
+| Conclusão e estoque | SRC-047 confirma provisoriamente ação explícita Concluir com baixa somente na conclusão, sem baixa definitiva na abertura. Conferência de saldo antes de concluir já direcionada em SRC-044; insuficiência, reserva, concorrência e distribuição por produtor ainda a especificar (Q-018/Q-033). |
+
+Pesagens seguem diretrizes de origem manual/balança e operação online (SRC-041/SRC-042). Não há confirmação do produtor no app na V1 (SRC-043). Em andamento/Concluído e conclusão explícita compõem o fluxo provisório para validar com engenharia (SRC-046/SRC-047), sem design global aprovado.
+
+**Reavaliação das seis dúvidas anteriores:** existência das pesagens respondida (Q-045); peso líquido apurado pelas duas pesagens elimina a necessidade presumida de quantidade prevista. Insuficiência/multiprodutor continuam com engenharia. Exclusão/cancelamento e checagem de saldo já têm diretrizes provisórias, faltando seus efeitos e o momento da baixa. Mistura física continua pendente (Q-014) e é diferente de propriedade do saldo.
+
+**Riscos remanescentes:** conferir apenas na abertura não protege saldo até a saída; peso total do veículo não identifica a parcela de cada produtor; cancelar registro após saída física não significa que os grãos retornaram ao silo. Discutir reserva/insuficiência, distribuição do líquido e cancelamento/devolução em Q-018/Q-026/Q-033, sem adotar automaticamente soluções.
+
+### Diretrizes provisórias para revisão com engenharia — SRC-044
+
+- Não permitir exclusão de embarques, somente cancelamento, habilitado por permissão funcional de cada usuário. Não presumir configuração por cliente.
+- Conferir estoque e saldo do produtor antes de concluir a criação do embarque. Ainda faltam momento da baixa, eventual reserva, tratamento de insuficiência e proteção contra uso simultâneo do saldo (Q-033).
+- Confirmar armazenamento dos grãos de diferentes produtores no mesmo local (Q-014), múltiplos titulares (Q-018) e efeitos de cancelamentos/correções (Q-026).
+- SRC-045 esclarece “múltiplos clientes” como produtores; não há compartilhamento de saldo entre clientes da instituição aprovado.
+
+Essas diretrizes são **Propostas provisórias do responsável**, não regras definitivamente aprovadas.
+
+**Evidência de pesagens na expedição:** SRC-004, página física 3 (impressa 4), seções 4.2/4.4, prevê tara antes e bruto após carregamento, com líquido pela diferença no romaneio. Adotado como diretriz em SRC-045; Q-045 respondida. Exemplo de 30.000 kg previstos versus 29.500 kg efetivos era hipotético; não aprova campo de quantidade prevista.
+
+**Recorte Validado em SRC-043, 14/12/2026:** na V1, apenas cadastro de embarque com controle adequado do estoque; confirmação de embarque no aplicativo fica para versão futura, a definir com a engenharia. Isso inclui adiar a proposta de confirmação por e-mail abaixo. Não exigir aprovação no aplicativo ou criar uma confirmação manual substituta sem nova decisão. O alinhamento externo com o produtor não é eliminado por esse recorte.
+
+**Pendente para V1:** detalhar momento e quantidade da baixa, saídas parciais, saldo insuficiente, concorrência e correções/cancelamentos (Q-026/Q-033). O adiamento da confirmação não adia a integridade do estoque nem decide o cenário multiprodutor (Q-018).
+
 **Validado como diretriz:** haverá cadastro de embarques, assim como há cadastro de recebimentos. Segundo o entendimento relatado pelo responsável, o alinhamento com o produtor geralmente ocorrerá por ligação telefônica ou WhatsApp; essa prática ainda deverá ser confrontada com a engenharia. Isso não implica integração do aplicativo com telefonia ou WhatsApp.
 
 **Proposto pelo responsável, a confirmar com a engenharia:** enviar e-mail ao produtor com botão para confirmar o embarque, buscando maior segurança. Ainda não foi decidido se essa confirmação será obrigatória, opcional ou se haverá outra forma de registrar a autorização. Não presumir bloqueio ou liberação automática do embarque antes dessa definição.
 
-**Pendente:** quem solicita e registra a autorização; conteúdo aprovado pelo produtor (produto, quantidade, comprador, destino e demais dados); validade e cancelamento; alteração de embarque já confirmado; exceções sem acesso ao e-mail; identificação do autorizador e evidência registrada.
+**Pendente para versão futura (Q-016):** quem solicita e registra a autorização; conteúdo aprovado pelo produtor (produto, quantidade, comprador, destino e demais dados); validade e cancelamento; alteração de embarque já confirmado; exceções sem acesso ao e-mail; identificação do autorizador e evidência registrada. Não é bloqueador da V1.
 
 **Observação de design do agente — Proposto:** um clique em link não comprova, por si só, a identidade do produtor. Caso a ideia seja adotada, avaliar uma página que mostre os dados do embarque e solicite confirmação explícita; a simples abertura do link não deve ser presumida como autorização. Detalhes de autenticação, validade e auditoria serão discutidos após validação do processo com a engenharia.
 

@@ -1,5 +1,7 @@
 # Configurações do cliente, licença e mensalidades
 
+**Proposta posterior de faseamento — SRC-040:** o responsável propõe deixar planos, licença, mensalidades e pagamentos para depois da V1 piloto. Este documento preserva as definições financeiras para evolução futura se esse recorte for adotado. Cadastro/contatos, situação e limites administrativos deverão ser discutidos separadamente da cobrança; adiamento ainda em avaliação em [v1-pilot-scope-proposal.md](v1-pilot-scope-proposal.md).
+
 ## Estado e fonte
 
 SRC-036 a SRC-038: descrições de 07/12/2026; SRC-039: definição do vencimento em 14/12/2026. Este levantamento registra diretrizes e propostas para brainstorming; não constitui design global aprovado nem autorização de integração. SRC-036 define configuração/cobrança; SRC-037 define pós-pagamento/tolerância; SRC-038 confirma bloqueios/recebedor; SRC-039 define o dia fixo cadastrado.

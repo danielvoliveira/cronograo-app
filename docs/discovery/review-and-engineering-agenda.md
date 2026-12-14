@@ -1,10 +1,22 @@
 # Revisão de discovery e pauta para engenharia
 
+**Atualização SRC-047:** ação explícita Concluir e crédito/baixa somente na conclusão aprovados provisoriamente pelo responsável, superando o estado “não aprovado” de SRC-046 abaixo. Validar fluxo com engenharia e definir campos/validações, sem repetir escolha do gatilho de conclusão. Salvar progresso não movimenta saldo definitivo; reserva e exceções continuam pendentes.
+
+**SRC-046 — proposta mais recente:** validar estados Em andamento/Concluído nos dois processos e cancelamento de embarque apenas antes de Concluído, com permissão e sem exclusão. Avaliar correção posterior e veículo carregado ainda em andamento (Q-026), insuficiência (Q-033), rateio (Q-018), classificação de saída (Q-046) e campos/conclusão/crédito do recebimento (Q-047). Ação explícita Concluir e saldo definitivo somente na conclusão são recomendações do agente ainda não aprovadas.
+
+**Rodada SRC-045 — revisão atual:** duas pesagens adotadas como diretriz: tara antes, bruto após carregamento, líquido pela diferença (Q-045 respondida). “Clientes” esclarecido como produtores. Revisar com engenharia insuficiência, momento da baixa/reserva (Q-033), divisão do peso se multiprodutor adotado (Q-018), cancelamento após saída física (Q-026), mistura física (Q-014) e classificação na expedição (SRC-004 seção 4.3). Cancelamento por permissão sem exclusão e checagem de saldo mantidos como diretrizes provisórias; não repetir perguntas já respondidas.
+
 **Data:** 07/12/2026. **Estado:** revisão documental realizada; prioridades e próximos passos **Propostos**. **Método:** autorrevisão, sem revisor independente nesta rodada. Não houve contato com a engenharia nem aprovação global de especificações. Fontes e perguntas estão em [source-inventory.md](source-inventory.md) e [OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md).
 
 **Retomada em 14/12/2026:** decisões abaixo preservadas; SRC-039 define o primeiro vencimento no dia fixo cadastrado, no mês seguinte ao pagamento da licença. O foco sugerido para a reunião com engenharia é validar operação, cálculos e equipamentos; os detalhes comerciais/financeiros continuam com o estúdio e parceiro, sem serem tratados como dúvidas técnicas de operação dos silos.
 
+**Proposta mais recente — SRC-040:** reduzir a V1 ao permissionamento e fluxo do recebimento ao embarque, com piloto “até março”, adiando financeiro do aplicativo. Em discussão em [v1-pilot-scope-proposal.md](v1-pilot-scope-proposal.md). Priorizar respostas que condicionam operação piloto; não considerar financeiro ou variantes opcionais pré-requisitos sem escolha explícita do recorte.
+
+**Esclarecimentos — SRC-041:** limite é de unidades de armazenamento. Balança obrigatória na V1, com integração trabalhada nas visitas previstas para janeiro; agora obter dados para estudo. Pesagem manual permitida inicialmente e como contingência de conexão; detalhar permissões e histórico (Q-044).
+
 ## O que está confirmado pelo responsável
+
+**Atualização — SRC-042:** V1 web somente online, sem offline; origem manual/balança registrada e manual por padrão, sem permissão específica. Validar com engenharia dispositivos/conexão e demais controles, sem reabrir offline como requisito do piloto. Contingência manual trata falha da balança, não falta de internet.
 
 | Tema | Entendimento consolidado | Fonte / documento canônico desta fase |
 |---|---|---|
@@ -24,7 +36,7 @@
 | Recebedor e bloqueios — atualização | Conta única do estúdio recebe licença/mensalidades; repasses manuais no banco/adquirente. Regularização remove bloqueio automático por atraso, sem remover suspensão manual. Critério completo de regularização pendente. | SRC-038; Q-038/Q-040 |
 | Recebimento/saldo | Leitura direta da balança desejada; registro de amostra; bruto menos tara e descontos determinam saldo do produtor no recebimento. Fórmula ainda não validada. | SRC-015, SRC-019; operação |
 | Secagem e acompanhamento | Registrar tempo, consumo/custo; unidade configurável por combustível. Relatórios de estoque geral/por produtor, combustível e embarques desejados. | SRC-015, SRC-016; operação |
-| Embarque | Cadastro de embarques e autorização do produtor fazem parte da intenção de produto. Forma da autorização permanece pendente. | SRC-015, SRC-017; operação |
+| Embarque | V1 com cadastro e controle de estoque, sem confirmação no aplicativo. Confirmação futura a definir com engenharia; alinhamento externo com produtor preservado. | SRC-015, SRC-017, SRC-043; operação |
 | Evolução futura | Integração com termometria/ventiladores sem prioridade atual; comando remoto não solicitado. | SRC-015; operação |
 
 Essas confirmações orientam o discovery. Não representam fechamento do MVP, aprovação das fórmulas ou equivalência entre todas as operações dos clientes.
@@ -33,7 +45,7 @@ Essas confirmações orientam o discovery. Não representam fechamento do MVP, a
 
 | Proposta | Comportamento já descrito | O que ainda decidir | Questão |
 |---|---|---|---|
-| Confirmação por e-mail | Produtor recebe mensagem e confirma o embarque. | Adequação à operação, obrigatoriedade, evidência, contingência e efeito em mudanças do embarque. Página de confirmação explícita é sugestão do agente. | Q-016 |
+| Confirmação de embarque — versão futura | Fluxo no aplicativo adiado explicitamente em SRC-043; e-mail continua alternativa não aprovada. | Definir futuramente com engenharia adequação, evidência, contingência e alterações. Não bloqueia V1. | Q-016 |
 | Embarque multiprodutor | Flexibilidade habilitável por cliente. | Necessidade, quantidades/autorizações/baixas de cada produtor e padrão da configuração. | Q-018, Q-030, Q-033 |
 | Campo separado de peso final | Habilitado e preenchido substitui o calculado no saldo; sem preenchimento usa o calculado pela amostra. | Necessidade, origem/validade do valor e correção após saída já realizada. | Q-019, Q-026 |
 | Produtos e variedades | Soja/milho como principais candidatos; dois campos; variedade selecionável com “Outro” que cria opção local ao cliente/produto ao concluir cadastro. Exemplos: soja/BRS 284 e milho/BRS 4103. | Produtos atendidos, significado dos rótulos, obrigatoriedade, desconhecidos/misturas, duplicidades e permissões. “Outro” foi aceito pelo responsável, condicionado à adoção dos campos. | Q-020, Q-021 |
@@ -59,10 +71,10 @@ Os demais erros `#REF!` e `#DIV/0!` permanecem documentados no inventário. Não
 | Ordem | Tema e perguntas centrais | IDs | Material a solicitar / resultado esperado |
 |---|---|---|---|
 | 1 | Recebimento e descontos: peso de entrada/tara, percentual medido versus aplicado, taxa de recepção, bases, avariados, limites e arredondamento. Uma carga pode ter vários talhões/produtores? | Q-003, Q-023 | Exemplos anonimizados completos de soja e milho, tabelas vigentes e cálculos conferidos por operador responsável; incluir carga sem desconto e caso fora do padrão. |
-| 2 | Balança e local de uso: equipamentos, indicadores, conexão disponível, captura estável e tratamento de leitura incorreta/indisponível. | Q-005, Q-028 | Marca/modelo/manual/protocolo de comunicação, foto sem dados pessoais e condições de internet; confirmar acesso técnico para avaliação futura. |
+| 2 | Balança: levantar agora equipamentos/indicadores, modelos, interfaces, protocolos, mensagens e condições locais para estudo antes das visitas de janeiro. Integração necessária na V1; definir pesagem manual inicial/contingência. | Q-005, Q-028, Q-044 | Manuais, identificação de balança e indicador, conectores, versão, unidade/resolução/estabilidade, exemplo de leitura, software atual, técnico responsável e datas de visita. Checklist em grain-operation.md. |
 | 3 | Estrutura e estoque: unidades, silos/secadores, segregação/mistura, saldo do produtor versus estoque físico, resíduos/perdas e saídas parciais. | Q-004, Q-014, Q-022, Q-033 | Exemplo de entradas de dois produtores e saída parcial; mapa simples dos equipamentos; regra de medição/conciliação. |
 | 4 | Secagem e custos: início/fim/pausas, recarga contínua, medições e significado dos campos, combustível e critério de custo. | Q-007, Q-015, Q-017, Q-024, Q-025 | Formulário preenchido anonimizado, exemplo de medição de combustível e comprovante com unidade/preço; esclarecer se custo por produtor é necessário. |
-| 5 | Embarque e autorização: como se solicita, autoriza, carrega, pesa, encerra, reserva/baixa e cancela; avaliar e-mail e múltiplos produtores. | Q-016, Q-018, Q-026, Q-033 | Um embarque real anonimizado e um caso de alteração/cancelamento; confirmação dos mecanismos viáveis com os produtores. |
+| 5 | Embarque na V1: cadastro, carregamento, pesagens, encerramento, necessidade de reserva, baixa, correções e cancelamento; avaliar necessidade de múltiplos produtores sem presumir inclusão. Confirmação no aplicativo fica para futuro. | Q-018, Q-026, Q-033; Q-016 futura | Um embarque real anonimizado e um caso de alteração/cancelamento, mostrando o efeito no saldo. |
 | 6 | Peso final opcional e cadastros: confirmar propostas, produtos, variedade e “Outro”; quem configura exceções por cliente. | Q-019 a Q-021, Q-030 | Aceitar/rejeitar/ajustar cada proposta; exemplos dos campos “Cultivar” e “Variedade do Campo”. |
 | 7 | Documentos, resultados e entrada em operação: relatórios essenciais, romaneios, nota fiscal, histórico e saldos iniciais. | Q-027, Q-031, Q-032 | Modelos anonimizados de documentos/relatórios e sistema fiscal atual; definir emissão versus simples registro/importação. |
 

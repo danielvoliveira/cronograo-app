@@ -28,6 +28,10 @@ As planilhas são utilizadas em alguns clientes e consideradas efetivas pela emp
 
 ## Limites desta rodada
 
+**Decisão — SRC-042:** aplicação web somente online na V1; modo offline adiado. Pesagem registra origem manual/balança; manual habilitado por padrão sem permissão específica adicional. Integração continua necessária na V1. Stack permanece indefinida.
+
+**Proposta de recorte — SRC-040:** V1 com permissionamento e operação do recebimento ao embarque, adiando planos, licença e mensalidades para priorizar piloto “até março”. Recorte, data e detalhes ainda em discussão em [v1-pilot-scope-proposal.md](v1-pilot-scope-proposal.md); não se trata de aprovação global ou autorização de desenvolvimento.
+
 O modelo de acesso está em [access-and-commercial-model.md](access-and-commercial-model.md), a operação em [grain-operation.md](grain-operation.md) e o catálogo candidato em [agricultural-products.md](agricultural-products.md). Há diretrizes aprovadas pelo responsável, mas o MVP, as fórmulas e o design completo ainda não foram aprovados. A revisão e a pauta para engenharia estão em [review-and-engineering-agenda.md](review-and-engineering-agenda.md).
 
 **Atualização — SRC-015:** a visão operacional geral foi apresentada e está consolidada em [grain-operation.md](grain-operation.md): armazenagem de grãos de produtores, leitura de balança, classificação, secagem, saldos por produtor e embarque autorizado. O MVP, fórmulas, detalhes de integração e arquitetura seguem pendentes. Termometria e ventilação ficam como ideia futura sem prioridade atual.
@@ -56,4 +60,4 @@ O modelo de acesso está em [access-and-commercial-model.md](access-and-commerci
 | RN-001 | O peso líquido do recebimento depende das duas pesagens e de descontos de qualidade. | SRC-001, SRC-003, SRC-004, SRC-015, SRC-019 | Validado pelo responsável quanto ao princípio; fórmula pendente em Q-003 |
 | RN-002 | A carga é direcionada conforme a condição de umidade e a configuração operacional da unidade. | SRC-002, SRC-004 | Pendente de validação |
 | RN-003 | A secagem é acompanhada por amostras e deve encerrar ao atingir a umidade desejada. | SRC-002, SRC-004, SRC-005 | Pendente de validação |
-| RN-004 | A expedição usa tara e peso bruto para apurar o peso líquido embarcado. | SRC-003, SRC-004 | Pendente de validação |
+| RN-004 | A expedição registra tara antes do carregamento e bruto após, apurando líquido = bruto − tara. | SRC-003, SRC-004, SRC-045 | Validado como diretriz pelo responsável; débito/ajustes e design ainda pendentes |

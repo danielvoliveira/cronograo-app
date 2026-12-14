@@ -6,7 +6,10 @@
 - **Última atualização:** 14/12/2026.
 - **Variedades (SRC-023):** seleção com “Outro” abre texto e, ao concluir o cadastro, cria opção local ao cliente vinculada ao produto para reutilização. Comportamento confirmado pelo responsável; adoção geral dos campos ainda pendente com engenharia em Q-021.
 - **Escopo global/MVP:** não aprovado; há diretrizes pontuais validadas pelo responsável, conforme abaixo.
-- **Arquitetura, stack e módulos aprovados:** nenhum.
+- **Proposta atual de V1/piloto (SRC-040):** priorizar permissionamento e fluxo de grãos do recebimento ao embarque, adiando planos/licença/mensalidades. Cadastro e limites administrativos preservados como intenção. Recorte e adiamentos ainda em discussão em [v1-pilot-scope-proposal.md](docs/discovery/v1-pilot-scope-proposal.md). Prazo “até março” informado; data concreta e interpretação março/2027 pendentes em Q-042.
+- **Limites e balança (SRC-041):** máximo de unidades confirmado. Integração necessária na V1, trabalhada nas visitas de janeiro; agora levantar modelos/documentação com engenharia. Pesagem manual inicial e contingência por falha de conexão confirmadas; permissões/controles pendentes em Q-044. Janeiro/2027 é interpretação do contexto, datas a confirmar.
+- **Plataforma (SRC-042):** aplicação web somente online; stack/arquitetura ainda indefinidas, sem design de módulo aprovado globalmente. Offline adiado.
+- **Pesagem (SRC-042):** registrar origem manual/balança; entrada manual por padrão sem permissão específica na V1. Permissões gerais continuam aplicáveis; peso manual exige internet. Esclarece a pendência de permissão citada em SRC-041.
 - **Estrutura organizacional (SRC-024):** cliente pode possuir várias unidades de armazenamento cadastradas sob sua conta. Maioria com uma unidade é hipótese do responsável. Equipamentos, cadastros e saldos por unidade continuam pendentes; acesso configurável confirmado em SRC-025.
 - **Acesso por unidade (SRC-034):** instituição/estúdio atribui unidades tanto aos gestores quanto aos colaboradores. Gestor ajusta permissões funcionais nas unidades atribuídas; não concede acesso a unidades. Substitui atribuição anterior em SRC-025/SRC-027.
 - **Situação do cliente (SRC-028 a SRC-031):** estúdio/instituição ativam/inativam clientes dentro de seu alcance. Inativo bloqueia seus usuários; instituição/estúdio acessam para suporte. Reativação preserva configurações, permissões, unidades e bloqueios individuais. Ações de suporte e detalhes de sessão pendentes em Q-035.
@@ -27,13 +30,13 @@
 - **Cadastros iniciais (SRC-013):** estúdio e instituição podem cadastrar clientes e seus primeiros gestores, dentro de seu alcance; somente o estúdio cadastra instituições.
 - **Revisão de SRC-014:** autorização anterior de cadastro pelo gestor substituída por SRC-034; somente instituição/estúdio cadastram usuários do cliente.
 - **Combustíveis (SRC-016):** unidade configurável por combustível aprovada; unidades reais, conversões e critérios de custo continuam pendentes.
-- **Embarques (SRC-017):** cadastro de embarques confirmado; alinhamento com produtor por telefone/WhatsApp relatado. Confirmação por e-mail com botão é proposta do responsável a validar com a engenharia; não há bloqueio/liberação automática aprovados.
+- **Embarques (SRC-043, revisa SRC-017):** V1 com cadastro e controle adequado do estoque, sem fluxo de confirmação no aplicativo. Confirmação, inclusive proposta de e-mail, fica para versão futura com engenharia. Alinhamento externo com produtor preservado; regras de baixa/correção pendentes em Q-026/Q-033.
 - **Proposta de embarque multiprodutor (SRC-018):** reunir grãos de vários produtores em um embarque, habilitável por cliente. Necessidade e configuração pendentes de validação com a engenharia (Q-018).
 - **Saldo do produtor (SRC-019):** peso calculado após descontos no recebimento já define o saldo. Campo separado de peso final habilitável por cliente é proposta pendente com a engenharia (Q-019). Comportamento esclarecido em SRC-020: preenchido substitui o calculado no saldo; sem preenchimento mantém o calculado pela amostra.
 
 ## Evidências examinadas
 
-- SRC-001 a SRC-005: fontes originais examinadas; SRC-006 a SRC-039: contexto, diretrizes, propostas e esclarecimentos do responsável. Registro completo no [inventário](docs/discovery/source-inventory.md).
+- SRC-001 a SRC-005: fontes originais examinadas; SRC-006 a SRC-041: contexto, diretrizes, propostas e esclarecimentos do responsável. Registro completo no [inventário](docs/discovery/source-inventory.md).
 - Revisão de 07/12/2026: releitura integral dos documentos Markdown e conferência dirigida dos dois Word, das duas planilhas e das cinco páginas textuais do PDF. Evidências por seção/aba/célula no inventário. Sem recálculo das planilhas ou validação de equipamento.
 
 ## Compreensão inicial
@@ -44,7 +47,7 @@ O estúdio planejará e desenvolverá o aplicativo em parceria com uma empresa d
 
 ## Pendências e bloqueios
 
-- Q-002 a Q-007, Q-011 e Q-014 a Q-040 pendentes nos detalhes em [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); Q-001, Q-008 a Q-010, Q-012 e Q-013 respondidas no nível declarado. Conflitos de atribuições anteriores resolvidos por SRC-034; Q-006/Q-029 continuam para demais detalhes.
+- Q-002 a Q-007, Q-011, Q-014 a Q-042 e Q-044 pendentes ou Propostos em [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); Q-001, Q-008 a Q-010, Q-012, Q-013 e Q-043 respondidas no nível declarado. Financeiro poderá ser adiado se Q-041 for aprovado; nenhuma pergunta financeira foi tratada como resolvida por esse motivo.
 - Fórmulas, hardware, estoque físico, ciclos de secagem e confirmação de propostas dependem da engenharia. Comercial, perfis detalhados e recorte do MVP exigem decisões do responsável/parceiro.
 - Não há especificações globais aprovadas nem cobertura RF/RNF/FEAT/CA/CT completa para handoff. Nenhum trabalho de implementação foi iniciado.
 
@@ -54,4 +57,12 @@ Revisão consolidada em [review-and-engineering-agenda.md](docs/discovery/review
 
 ## Próxima ação
 
-Retomada em 14/12/2026: dia fixo do primeiro vencimento registrado em SRC-039 e resumo/pauta atualizados. Próxima ação proposta: revisão operacional com engenharia, começando por exemplos conferidos de recebimento de soja/milho e dados técnicos da balança. Propostas de embarque, peso final e variedade permanecem pendentes de validação. Comercial: meios/provedor, proporcionalidade e regularização completa pendentes. Autorrevisão dos documentos afetados, sem revisor independente; nenhum provedor escolhido ou ação externa realizada.
+**Decisão mais recente — SRC-047:** responsável confirmou provisoriamente ação explícita Concluir em recebimento/embarque, com crédito/baixa de saldo somente nesse momento. Salvar progresso não movimenta saldo definitivo. Escolha respondida em Q-047; faltam campos/validações e revisão com engenharia. Reserva/insuficiência, multiprodutor, classificação e correções continuam em Q-033/Q-018/Q-046/Q-026. Registros SRC-046 abaixo são históricos, esclarecidos por SRC-047. Autorrevisão sem revisor independente; sem implementação.
+
+**Rodada atual — SRC-046:** proposta de Em andamento → Concluído em recebimentos/embarques e cancelamento de embarque somente antes de Concluído, com permissão e sem exclusão. Registrado para validação com engenharia, sem presumir conclusão automática ou aprovação de ação explícita. Agente propõe salvar progresso e ação Concluir com movimentação única de saldo (Q-047/Q-033). Manter engenharia: insuficiência, rateio multiprodutor e classificação (Q-033/Q-018/Q-046). Resolver tratamento de erros após conclusão e veículo já carregado antes de cancelar (Q-026). Autorrevisão sem revisor independente; nenhuma implementação.
+
+**Atualização vigente — SRC-045:** confirmado que “múltiplos clientes” significa produtores e adotadas duas pesagens no embarque: tara → carregamento → bruto → líquido = bruto − tara. Q-045 respondida como diretriz; não repetir pergunta sobre existência de pesagem. Fluxo revisado em grain-operation.md. Próximas validações: momento da baixa/checagem e insuficiência (Q-033), divisão do líquido se multiprodutor adotado (Q-018), cancelamento após saída física (Q-026) e mistura/segregação (Q-014). Conferir saldo e baixar uma única vez na conclusão é proposta do agente, não aprovação implícita. Diretrizes provisórias de SRC-044 preservadas. Autorrevisão sem revisor independente; sem implementação.
+
+**Histórico SRC-044:** embarques sem exclusão, cancelamento por permissão e conferência do saldo como diretrizes provisórias. Pesagens e terminologia esclarecidas posteriormente em SRC-045; momento da baixa e efeitos de cancelamento ainda pendentes.
+
+SRC-043 registrada: confirmação de embarque adiada, cadastro e controle de estoque mantidos na V1. Detalhar baixas/correções em Q-026/Q-033; Q-016 é pauta futura. Obter modelos/documentação da balança e condições locais de internet/dispositivos com engenharia (Q-005/Q-028). Restam controles de pesagem em Q-044 e recorte/data/aceite em Q-041/Q-042. Autorrevisão sem revisor independente; nenhuma implementação iniciada.

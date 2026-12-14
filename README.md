@@ -10,6 +10,7 @@ Consulte [PROJECT_STATUS.md](PROJECT_STATUS.md) para o estado corrente e [docs/d
 
 ## Documentos de discovery
 
+- [Proposta de recorte da V1/piloto](docs/discovery/v1-pilot-scope-proposal.md): discussão de escopo operacional, adiamento de cobrança e prazo do piloto; ainda sem aprovação global.
 - [Revisão e pauta para engenharia](docs/discovery/review-and-engineering-agenda.md): síntese, propostas a validar, lacunas e ordem sugerida de discussão.
 - [Visão inicial](docs/discovery/product-vision.md): contexto e processos identificados.
 - [Acesso e comercialização](docs/discovery/access-and-commercial-model.md): diretrizes confirmadas e detalhes pendentes.
