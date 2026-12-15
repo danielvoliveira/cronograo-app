@@ -1,5 +1,11 @@
 # Revisão de discovery e pauta para engenharia
 
+**Foco da reunião confirmado pelo responsável — 14/12/2026:** processo do recebimento à secagem/armazenagem e ao embarque, com dados, medições/cálculos operacionais e detalhes sistêmicos relevantes. Relatórios e indicadores de gestão ficam para outra reunião (Q-027), sem exclusão do produto. Usar [roteiro de leitura compartilhada](engineering-walkthrough.md) v0.2; registrar respostas e tempos da gravação para consolidar depois. Esta pauta ampla não deve reintroduzir discussão de dashboards, filtros ou produtividade nesta reunião.
+
+**Roteiro de apresentação — 14/12/2026:** [simulação didática do processo](engineering-walkthrough.md) percorre recebimento, classificação, secagem, armazenagem e embarque com números explicitamente fictícios, perguntas por etapa e variações ao final. Usar na reunião; consultar o mapa técnico como apoio. Nenhum valor ilustrativo é parâmetro ou fórmula aprovados.
+
+**Material de apoio — 14/12/2026:** [mapa de campos, medições e indicadores](operational-fields-and-metrics.md) organiza a validação por etapa/nó do fluxograma, distingue dados informados de cálculos e indicadores e inclui ficha para respostas. Usar Q-027 para escolher indicadores/fórmulas e Q-047 para campos/validações por etapa, sem aprovar automaticamente sugestões de métricas.
+
 **Atualização SRC-047:** ação explícita Concluir e crédito/baixa somente na conclusão aprovados provisoriamente pelo responsável, superando o estado “não aprovado” de SRC-046 abaixo. Validar fluxo com engenharia e definir campos/validações, sem repetir escolha do gatilho de conclusão. Salvar progresso não movimenta saldo definitivo; reserva e exceções continuam pendentes.
 
 **SRC-046 — proposta mais recente:** validar estados Em andamento/Concluído nos dois processos e cancelamento de embarque apenas antes de Concluído, com permissão e sem exclusão. Avaliar correção posterior e veículo carregado ainda em andamento (Q-026), insuficiência (Q-033), rateio (Q-018), classificação de saída (Q-046) e campos/conclusão/crédito do recebimento (Q-047). Ação explícita Concluir e saldo definitivo somente na conclusão são recomendações do agente ainda não aprovadas.

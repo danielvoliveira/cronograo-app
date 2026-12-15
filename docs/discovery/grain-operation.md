@@ -19,6 +19,28 @@ O cliente da instituição é o proprietário da estrutura de armazenamento e pr
 
 ## Saldo do produtor e peso final — SRC-019
 
+### Análise do recebimento relatada pelo responsável — SRC-048
+
+**Entendimento provisório — SRC-050:** responsável indica “Peso Líquido (Com Descontos)” (X) como quantidade final a creditar: massa dos grãos antes dos descontos − desconto de umidade em kg − impureza em kg. Proposto para validar com engenharia, conforme linguagem de hipótese do responsável. Nesse entendimento, não subtrair novamente avariados, quebrados ou taxa de recepção; a finalidade e eventual incidência desses itens continuam pendentes, não declaradas inexistentes. Crédito ocorre somente ao Concluir (SRC-047); peso final substitutivo em Q-019 continua proposta separada. Percentual de umidade medido não é o percentual de desconto consultado.
+
+**Decisão posterior — SRC-049, Validado pelo responsável:** adotar **impureza em kg = peso dos grãos antes dos descontos × percentual de impureza da amostra** e **avariados em kg = peso dos grãos antes dos descontos × percentual de desconto de avariados consultado na tabela**. Percentuais expressos como fração no cálculo (2% = 0,02). Substitui os dois pontos divergentes do relato SRC-048, preservado abaixo como histórico. Não equivale a aprovar os condicionais de vazio/zero da planilha, o método de consulta ou a subtração de avariados do saldo final; esses detalhes continuam em Q-003.
+
+O responsável esclareceu que os quatro parâmetros da amostra são percentuais e descreveu consultas às tabelas de umidade e avariados. Isso responde parcialmente à coleta/registro: instrumento, método de amostragem, precisão, limites e quem mede/lança continuam pendentes. A interpretação da planilha não equivale à aprovação das fórmulas no aplicativo.
+
+Conferência dirigida de SRC-003, aba `Recebimento Soja Central Agr.`, linha 12:
+
+| Informação | Fórmula documental verificada | Comparação com relato |
+|---|---|---|
+| Peso dos grãos antes dos descontos | M12=K12−L12 | Corrobora SRC-048 |
+| Desconto de umidade em kg | S12=M12×R12, com condicionais de vazio/zero na planilha | Corrobora uso do percentual consultado; não é usar diretamente a umidade medida |
+| Peso após desconto de umidade | U12=M12−S12 | Corrobora; X12 não referencia U12 diretamente |
+| Impureza em kg | V12=M12×T12 | Diverge do sinal “−” relatado. Peso multiplicado pela fração percentual; não subtrair percentual de kg |
+| Peso líquido com descontos | X12=M12−S12−V12 | Corrobora; avariados não são subtraídos aqui |
+| Sacas de 60 kg | Y12=X12/60 | Corrobora nesta planilha; não aprova conversão universal |
+| Avariados em kg | AA12=IF(X12=0,0,M12×W12) | Diverge da base X12 descrita pelo responsável. X12 é condição, mas a multiplicação usa M12 |
+
+Taxa de recepção existe em Q12 por consulta à tabela, mas não entra nas fórmulas de S12/V12/X12/AA12 verificadas. Não concluir que não há uso em todo o arquivo nem que é irrelevante. `Cadastros` P3:S3 tem umidade, desconto, taxa de recepção e **desconto total**; R12 consulta desconto e R14 consulta total. A tabela U3:V3 relaciona avariados/desconto. Validar com engenharia qual coluna/base deve valer, efeito no saldo e busca por faixa quando a medição não coincide com a tabela (Q-003). Não escolher arbitrariamente entre relato e fórmula documental.
+
 ### Pesagem manual e integração na V1 — SRC-041
 
 **Validado pelo responsável em 14/12/2026:** integração com a balança integra a V1; será trabalhada nas visitas de campo previstas para janeiro. Agora, levantar modelos e informações para estudo com a engenharia (Q-005). Janeiro de 2027 é a interpretação pelo contexto, sem datas de visita confirmadas ou agendamento realizado.

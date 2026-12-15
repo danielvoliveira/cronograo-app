@@ -58,6 +58,16 @@ SRC-001 a SRC-005 são referências documentais; sua existência não aprova o c
 
 | SRC-047 | Confirmação do responsável, 14/12/2026 — conclusão explícita e saldo | Aprovação pontual provisória | Adotar ação Concluir e creditar saldo no recebimento/baixar no embarque somente nesse momento; sem movimentação definitiva ao salvar progresso. | Validado pelo responsável como diretriz provisória a revisar com engenharia; não aprova todos os detalhes nem design global |
 
+| SRC-048 | Análise relatada pelo responsável, 14/12/2026 — amostra e cálculos do recebimento | Interpretação das fontes, não aprovação de regra futura | Percentuais da amostra, consultas de umidade/avariados, peso antes/depois de descontos e sacas de 60 kg; solicita validar relevância da taxa de recepção. | Parcialmente corroborado em SRC-003; divergências em impureza (subtração relatada versus multiplicação V12) e base de avariados (X relatado versus M em AA12); Q-003 permanece aberta |
+
+| SRC-049 | Confirmação do responsável, 14/12/2026 — impureza e avariados | Decisão pontual | Adota impureza em kg = massa dos grãos antes dos descontos × percentual de impureza; avariados em kg = mesma massa × desconto percentual consultado para avariados. | Validado pelo responsável; corrige dois pontos de SRC-048. Efeito de avariados no saldo, busca e demais regras ainda pendentes |
+
+| SRC-050 | Entendimento do responsável, 14/12/2026 — quantidade final do recebimento | Hipótese para validação | Considerar Peso Líquido (Com Descontos), X=M−S−V, como quantidade final após descontos; pode responder parcialmente à questão da taxa/avariados/quebrados. | Proposto, a validar com engenharia; não aprova tabelas/arredondamento nem declara os demais itens irrelevantes |
+
+| SRC-051 | Informação relatada pelo responsável, 14/12/2026 — origem do número do romaneio | Relato de orientação anterior da engenharia | Número do romaneio emitido pela balança ao realizar pesagem; pode ser revisado com engenharia. | Informação de origem reportada, a reconfirmar; não define número por pesagem/operação, captura pela integração ou geração de documento pelo app |
+
+| SRC-052 | Esclarecimentos do responsável, 14/12/2026 — independência das unidades | Decisão direta após esclarecimento da hierarquia | Cliente possui uma ou várias unidades de armazenamento, cada qual com operação independente. Sem compartilhamento de estoque nem transferência entre unidades no piloto. | Validado; preserva cliente → unidades e permissões atribuídas; reutilização de cadastros ainda não definida |
+
 ## Proveniência confirmada pelo responsável — SRC-006
 
 - SRC-001 foi elaborado parcialmente pelo estúdio em conversas com a empresa de engenharia para listar funcionalidades necessárias. É incompleto e não deve ser tratado como escopo completo ou atualizado.
@@ -85,6 +95,7 @@ SRC-001 a SRC-005 são referências documentais; sua existência não aprova o c
 |---|---|
 | SRC-001, seções “Cadastro de Recebimentos”, “Cadastro de Umidades e Descontos” e “Cadastro de Avariados e Descontos” | Fluxo e nomes de campos; regras incompletas, não tabelas aprovadas. |
 | SRC-003, `Recebimento Soja Central Agr.`!M12, S12, V12, X12, AA12 | M12 = K12 − L12; S12 calcula desconto de umidade; V12 calcula impureza sobre M12; X12 = M12 − S12 − V12. AA12 calcula avariados separadamente, mas não é subtraído em X12. Confirmar qual deve ser o resultado correto (Q-003). |
+| SRC-003, `Recebimento Soja Central Agr.`!Q12/U12/W12/AA12; `Cadastros`!P3:S3/U3:V3; revisão 14/12/2026 | Q12 consulta taxa de recepção (3ª coluna); U12=M12−S12; W12 consulta desconto de avariados. AA12=IF(X12=0,0,M12*W12): teste usa X12, mas multiplicação usa M12, não X12. Tabela de umidade possui quarta coluna S “% DESCONTO total”, além das três citadas em SRC-048. Consultas VLOOKUP sem quarto argumento têm busca aproximada; confirmar regra para faixas/valores intermediários, sem adotar comportamento automaticamente. Leitura XML, sem recálculo. |
 | SRC-003, `Recebimento Soja Central Agr.`!R12:R14; `Cadastros`!P3:S3 | R12/R13 consultam a 2ª coluna da tabela; R14 consulta a 4ª. Cabeçalhos diferenciam desconto, taxa de recepção e total. Não escolher automaticamente uma das fórmulas (Q-003). |
 | SRC-003, `Recebimento Soja Central Agr.`!G5 e E5:G6 | Referência quebrada propaga erros aos totais de vendas/estoque. |
 | SRC-003, `Recebimento Soja Central Agr.`!Y12; `Embarque 1`!D3, F4, H6:H16 | Y12 divide kg por 60; embarque tem cabeçalho em toneladas e total ligado à soma de pesos sem conversão explícita nesse caminho. Confirmar unidades de entrada e exibição (Q-003/Q-032). |

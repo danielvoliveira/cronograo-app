@@ -10,6 +10,10 @@ Consulte [PROJECT_STATUS.md](PROJECT_STATUS.md) para o estado corrente e [docs/d
 
 ## Documentos de discovery
 
+- [Roteiro didático da reunião com engenharia](docs/discovery/engineering-walkthrough.md): história fictícia do recebimento ao embarque, perguntas diretas por etapa e casos extras ao final.
+
+- [Mapa de campos, medições e indicadores](docs/discovery/operational-fields-and-metrics.md): roteiro por etapa para validar dados, cálculos, unidades e relatórios com a engenharia.
+
 - [Fluxograma operacional para engenharia](docs/discovery/operational-flow-diagram.md): recebimento, caminho físico, saldo e embarque; decisões provisórias e dúvidas identificadas.
 - [Diagrama de hierarquia e acesso](docs/discovery/hierarchy-and-access-diagram.md): organizações, usuários, unidades e responsabilidades administrativas.
 

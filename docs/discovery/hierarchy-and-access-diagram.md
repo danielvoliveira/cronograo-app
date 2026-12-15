@@ -65,6 +65,8 @@ O colaborador opera nas unidades atribuídas conforme suas permissões; não se 
 
 ## Condições de acesso que não podem ser perdidas no desenho
 
+- **SRC-052:** um cliente pode ter uma ou várias unidades, cada qual com operação independente. Sem estoque compartilhado nem transferência entre unidades no piloto. Acesso do mesmo usuário a várias unidades não une seus saldos; reutilização de cadastros ainda pendente.
+
 - Usuário do cliente precisa de **cliente ativo + usuário ativo + unidade atribuída + permissão para a ação**. Isso vale também para gestor; “total” não significa todas as unidades.
 - Cliente inativo bloqueia login e ações dos seus usuários, inclusive sessões abertas. Instituição/estúdio ainda podem entrar com conta própria para administração/suporte; não presumir autorização para movimentar grãos nesse estado (Q-035).
 - Reativação preserva configurações e não reativa usuários individualmente inativos.

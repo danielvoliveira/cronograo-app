@@ -44,7 +44,9 @@ O alcance da restrição por unidade confirmado é o dos usuários do cliente, i
 
 **Histórico de revisão:** SRC-025/SRC-027 permitiam ao gestor conceder unidades aos colaboradores. SRC-034 substitui essa atribuição pela administração exclusiva da instituição/estúdio; a conciliação levantada em SRC-033 está resolvida. Não aplicar revogação em cascata baseada em concessões de unidades pelo gestor, pois essa capacidade não integra a regra vigente. Efeitos de mudanças de permissões funcionais e de unidades continuam a detalhar em Q-006.
 
-Permanecem pendentes em Q-022 e Q-006: equipamentos por unidade, cadastros comuns, saldos individuais/consolidados, permissões iniciais, situação sem unidades autorizadas e relatórios que cruzem unidades. Transferências entre unidades ainda devem ser avaliadas. Limites de usuários e unidades vêm do plano (SRC-034); preços e forma de cobrança por unidade não foram definidos.
+**Validado em SRC-052:** cliente pode ter uma ou várias unidades, cada uma com operação independente. Não há estoque compartilhado nem transferência de grãos entre unidades no piloto. Isso não define reutilização de cadastros nem revoga permissões de acesso de usuários a várias unidades.
+
+Permanecem pendentes em Q-022 e Q-006: equipamentos por unidade, cadastros comuns, permissões iniciais e situação sem unidades autorizadas. Visões consolidadas não foram definidas e relatórios ficam para outra reunião. Limites de usuários e unidades vêm das diretrizes administrativas (SRC-034/SRC-041); preços e forma de cobrança por unidade não foram definidos.
 
 ## Cadastro inicial — SRC-013
 

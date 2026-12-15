@@ -4,6 +4,8 @@
 
 Objetivo: conferir a sequência operacional, distinguir movimentação física de saldo do produtor e orientar as perguntas da reunião. Base canônica: [operação de grãos](grain-operation.md), [visão do produto](product-vision.md) e [questões abertas](../../OPEN_QUESTIONS.md).
 
+Complemento para a reunião: [mapa de campos, medições e indicadores por etapa](operational-fields-and-metrics.md), ligado aos nós deste diagrama e às questões canônicas.
+
 ## Como ler
 
 - **[V] Validado:** diretriz confirmada pelo responsável; não significa validação da engenharia.

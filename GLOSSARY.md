@@ -2,11 +2,14 @@
 
 | Termo | Definição observada | Estado | Fontes |
 |---|---|---|---|
+| Medição | Valor observado por instrumento/análise e registrado ou capturado; por exemplo, peso e umidade. Diferente de resultado calculado. | Convenção documental Proposta | Mapa de campos e métricas |
+| Cálculo operacional | Resultado derivado de dados de uma operação; fórmula, unidade e arredondamento precisam de validação. | Convenção documental Proposta | Mapa de campos e métricas; Q-003 |
+| Indicador de gestão | Consolidação de dados para responder uma pergunta de acompanhamento; exige fórmula, escopo, período, unidades e tratamento de exceções definidos. | Convenção documental Proposta | Mapa de campos e métricas; Q-027 |
 | Em andamento / Concluído | Preenchimento progressivo versus conclusão explícita pelo usuário em recebimento/embarque. Crédito/baixa de saldo somente ao Concluir; salvar progresso não movimenta saldo definitivo. Não representa término da secagem. | Diretriz provisória Validada pelo responsável; revisar com engenharia | SRC-046, SRC-047 |
 | Balanceiro | Pessoa que registra dados e pesagens de entrada/saída. | Pendente de validação | SRC-004 |
 | Classificador | Pessoa que coleta e analisa amostras e informa parâmetros de qualidade. | Pendente de validação | SRC-004 |
 | Moega | Ponto/equipamento de descarga para o qual a carga é direcionada. | Pendente de validação | SRC-002, SRC-004 |
-| Romaneio | Número/documento associado à pesagem e ao movimento da carga. | Pendente de validação | SRC-001, SRC-003, SRC-004 |
+| Romaneio | No esclarecimento do responsável, número emitido pela balança ao realizar uma pesagem, conforme orientação anterior da engenharia. Fontes também mencionam documento de pesagem; distinguir número de documento gerado/impresso. | Origem reportada, a reconfirmar; vínculo entre duas pesagens e captura Pendentes | SRC-001, SRC-003, SRC-004, SRC-051 |
 | Tara | Peso do veículo vazio. | Pendente de validação | SRC-001, SRC-003, SRC-004 |
 | Peso líquido embarcado | Diferença entre peso do veículo carregado (bruto) e vazio (tara), na sequência de saída. Não presumir aplicação dos descontos do recebimento. | Diretriz de duas pesagens Validada; ajustes de saída Pendentes | SRC-004, seções 4.2/4.4; SRC-045 |
 | Talhão | Subdivisão da área de cultivo do produtor, origem da produção recebida. | Validado conceitualmente pelo responsável; cardinalidades pendentes | SRC-001, SRC-015 |
